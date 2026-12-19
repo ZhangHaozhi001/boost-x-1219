@@ -21,6 +21,12 @@ for (const entry of posts) {
   if (typeof entry !== "string" || entry.length === 0) {
     throw new Error("every post address must be a non-empty string");
   }
+  if (!/^https:\/\/x\.com\/[^/]+\/status\/\d+$/.test(entry)) {
+    throw new Error(`post address is not an X status URL: ${entry}`);
+  }
+  if (addresses.includes(entry)) {
+    throw new Error(`duplicate post address: ${entry}`);
+  }
   addresses.push(entry);
 }
 
